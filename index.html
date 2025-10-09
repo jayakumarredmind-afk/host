@@ -35,7 +35,6 @@
         
         .card-header {
             background: #fff;
-            /* linear-gradient(135deg, #ffd800 0%, #ff4800 100%); */
             padding: 30px;
             display: flex;
             align-items: center;
@@ -46,7 +45,6 @@
         .logo-section {
             display: flex;
             align-items: center;
-            /* gap: 20px; */
         }
 
         .logo-section img {
@@ -83,7 +81,6 @@
         }
         
         .card-body {
-       
             flex-wrap: wrap;
         }
         
@@ -106,10 +103,8 @@
         .name {
             font-size: 32px;
             font-weight: 700;
-          
             color: #006838;
             position: relative;
-           
         }
         
         .title:after {
@@ -121,7 +116,6 @@
             height: 4px;
             background: linear-gradient(90deg, #ffd800, #ff4800);
             border-radius: 2px;
-            
             margin-top: 30px;
         }
         
@@ -181,48 +175,48 @@
             font-weight: bold;
         }
         
-       .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 5px; /* Ensures consistent 5px spacing between icon and text */
-    transition: transform 0.3s ease;
-}
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.3s ease;
+        }
 
-.contact-item:hover {
-    transform: translateX(8px);
-}
+        .contact-item:hover {
+            transform: translateX(8px);
+        }
 
-.contact-icon {
-    width: 35px;
-    height: 35px;
-    background: rgba(0, 104, 56, 0.1);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #006838;
-    font-size: 16px;
-    flex-shrink: 0; /* Prevents shrinking */
-    transition: all 0.3s ease;
-}
+        .contact-icon {
+            width: 35px;
+            height: 35px;
+            background: rgba(0, 104, 56, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #006838;
+            font-size: 16px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
 
-.contact-icon i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-}
+        .contact-icon i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
 
-.contact-item:hover .contact-icon {
-    background: #ffc523;
-    color: #fff;
-}
+        .contact-item:hover .contact-icon {
+            background: #ffc523;
+            color: #fff;
+        }
         
         .social-links {
             display: flex;
@@ -293,6 +287,17 @@
             transform: translateY(-3px);
         }
         
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            margin-top: 10px;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
         .map-container {
             margin-top: 25px;
             border-radius: 10px;
@@ -328,6 +333,28 @@
         .map-container:hover .map-overlay {
             opacity: 1;
         }
+
+        /* Share Section */
+        .share-section {
+            background: #f1f3f5;
+            padding: 25px 40px;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        /* .share-text {
+            color: #006838;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        } */
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
         
         /* Animations */
         .card-container {
@@ -345,7 +372,8 @@
         
         .logo-circle, .logo-text, .tagline, .name, .title, 
         .company-name, .section-title, .services-list li, 
-        .contact-item, .social-icon, .btn, .map-container {
+        .contact-item, .social-icon, .btn, .map-container,
+        .share-section {
             animation: fadeInUp 0.6s ease-out forwards;
             opacity: 0;
             transform: translateY(20px);
@@ -373,6 +401,7 @@
         .social-icon:nth-child(4) { animation-delay: 1.6s; }
         .btn { animation-delay: 1.7s; }
         .map-container { animation-delay: 1.8s; }
+        .share-section { animation-delay: 2.0s; }
         
         @keyframes fadeInUp {
             to {
@@ -418,6 +447,10 @@
             .btn {
                 width: 100%;
                 min-width: auto;
+            }
+
+            .share-section {
+                padding: 20px 25px;
             }
             
             .map-container {
@@ -467,6 +500,10 @@
             .section-title {
                 font-size: 20px;
             }
+
+            .share-section {
+                padding: 15px 20px;
+            }
             
             .map-container {
                 height: 160px;
@@ -486,8 +523,7 @@
     <div class="card-container">
         <div class="card-header">
             <div class="logo-section">
-                <!-- <div class="logo-circle">TBH</div> -->
-                 <img src="./TBH.png" alt="logo">
+                <img src="./TBH.png" alt="logo">
             </div>
             <div class="company-name">Think Beyond Horizon Projects (P) Ltd</div>
         </div>
@@ -496,17 +532,6 @@
             <div class="profile-section">
                 <h1 class="name">K. KARUNANITHI</h1>
                 <div class="title">Managing Director</div>
-             
-                
-<!--                 <h2 class="section-title">Our Services</h2> -->
-                
-<!--                 <ul class="services-list">
-                    <li>Energy Solutions & Consultancy</li>
-                    <li>Project Management Services</li>
-                    <li>Renewable Energy Implementation</li>
-                    <li>Industrial Automation</li>
-                    <li>Sustainable Development Projects</li>
-                </ul> -->
             </div>
             
             <div class="contact-section">
@@ -580,8 +605,16 @@
                 </div>
             </div>
         </div>
-        
-      
+
+        <!-- New Share Section -->
+        <div class="share-section">
+            <!-- <div class="share-text">Share this contact via WhatsApp</div> -->
+            <div class="share-buttons">
+                <a href="#" class="btn btn-whatsapp" id="whatsappShare">
+                    <i class="fab fa-whatsapp"></i> &nbsp; Share on WhatsApp
+                </a>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -591,7 +624,7 @@
             buttons.forEach(button => {
                 button.addEventListener('click', function(e) {
                     // Don't prevent default for tel: and mailto: links
-                    if (!this.href.startsWith('tel:') && !this.href.startsWith('mailto:')) {
+                    if (!this.href.startsWith('tel:') && !this.href.startsWith('mailto:') && !this.id.includes('whatsapp')) {
                         e.preventDefault();
                     }
                     
@@ -616,8 +649,41 @@
                     }
                 });
             });
+
+            // WhatsApp Share Functionality
+            const whatsappShareBtn = document.getElementById('whatsappShare');
+            whatsappShareBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Create the share message
+                const shareMessage = `🌟 *Think Beyond Horizon Projects* 🌟
+
+*Contact Card:*
+
+👤 *Name:* K. Karunanithi
+💼 *Position:* Managing Director
+🏢 *Company:* Think Beyond Horizon Projects (P) Ltd
+
+📞 *Phone:* +91 94432 32727
+📧 *Email:* tbhprojects.in@gmail.com
+🌐 *Website:* www.thinkbeyondhorizon.in
+
+📍 *Address:* 17a, Jagadeeswaran St, T.Nagar, Chennai, 600017
+
+*Energy At Your Doorstep* ⚡
+
+Share this contact: ${window.location.href}`;
+
+                // Encode the message for URL
+                const encodedMessage = encodeURIComponent(shareMessage);
+                
+                // Create WhatsApp share URL
+                const whatsappURL = `https://wa.me/?text=${encodedMessage}`;
+                
+                // Open WhatsApp share
+                window.open(whatsappURL, '_blank');
+            });
         });
     </script>
 </body>
-
 </html>
