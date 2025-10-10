@@ -290,12 +290,21 @@
         .btn-whatsapp {
             background: linear-gradient(135deg, #25D366, #128C7E);
             color: #fff;
-            margin-top: 10px;
         }
         
         .btn-whatsapp:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .btn-qr {
+            background: linear-gradient(135deg, #006838, #004d29);
+            color: #fff;
+        }
+        
+        .btn-qr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 104, 56, 0.4);
         }
         
         .map-container {
@@ -342,18 +351,111 @@
             border-top: 1px solid #dee2e6;
         }
 
-        /* .share-text {
-            color: #006838;
-            font-weight: 600;
-            margin-bottom: 15px;
-            font-size: 18px;
-        } */
-
         .share-buttons {
             display: flex;
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+        }
+        
+        /* QR Code Modal */
+        .qr-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .qr-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .qr-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.7) translateY(50px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .qr-modal.active .qr-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #006838;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-arrow:hover {
+            background: #004d29;
+            transform: scale(1.1);
+        }
+        
+        .qr-title {
+            color: #006838;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .qr-image {
+            width: 250px;
+            height: 250px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #006838;
+            overflow: hidden;
+        }
+        
+        .qr-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+        
+        .qr-placeholder {
+            color: #666;
+            font-size: 16px;
+            padding: 20px;
+        }
+        
+        .qr-instruction {
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
         }
         
         /* Animations */
@@ -456,6 +558,15 @@
             .map-container {
                 height: 180px;
             }
+            
+            .qr-content {
+                padding: 30px 20px;
+            }
+            
+            .qr-image {
+                width: 200px;
+                height: 200px;
+            }
         }
         
         @media (max-width: 480px) {
@@ -507,6 +618,11 @@
             
             .map-container {
                 height: 160px;
+            }
+            
+            .qr-image {
+                width: 180px;
+                height: 180px;
             }
         }
         
@@ -606,14 +722,36 @@
             </div>
         </div>
 
-        <!-- New Share Section -->
+        <!-- Share Section -->
         <div class="share-section">
-            <!-- <div class="share-text">Share this contact via WhatsApp</div> -->
             <div class="share-buttons">
                 <a href="#" class="btn btn-whatsapp" id="whatsappShare">
-                    <i class="fab fa-whatsapp"></i> &nbsp; Share on WhatsApp
+                    <i class="fab fa-whatsapp"></i> &nbsp; Share
+                </a>
+                <a href="#" class="btn btn-qr" id="qrShare">
+                    <i class="fas fa-qrcode"></i> &nbsp; QR Code
                 </a>
             </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-content">
+            <div class="back-arrow" id="backArrow">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h3 class="qr-title">Scan QR Code</h3>
+            <div class="qr-image">
+                <!-- Replace this with your actual QR code image -->
+                <div class="qr-placeholder">
+                    <i class="fas fa-qrcode" style="font-size: 60px; color: #006838; margin-bottom: 10px;"></i>
+                    <p>Your QR Code Image</p>
+                </div>
+                <!-- Uncomment below and add your QR code image -->
+                <!-- <img src="./your-qr-code.png" alt="QR Code"> -->
+            </div>
+            <p class="qr-instruction">Scan this QR code to save contact information</p>
         </div>
     </div>
 
@@ -624,7 +762,8 @@
             buttons.forEach(button => {
                 button.addEventListener('click', function(e) {
                     // Don't prevent default for tel: and mailto: links
-                    if (!this.href.startsWith('tel:') && !this.href.startsWith('mailto:') && !this.id.includes('whatsapp')) {
+                    if (!this.href.startsWith('tel:') && !this.href.startsWith('mailto:') && 
+                        !this.id.includes('whatsapp') && !this.id.includes('qr')) {
                         e.preventDefault();
                     }
                     
@@ -682,11 +821,41 @@
                 // Open WhatsApp share
                 window.open(whatsappURL, '_blank');
             });
+
+            // QR Code Modal Functionality
+            const qrShareBtn = document.getElementById('qrShare');
+            const qrModal = document.getElementById('qrModal');
+            const backArrow = document.getElementById('backArrow');
+
+            // Show QR Modal
+            qrShareBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                qrModal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+
+            // Hide QR Modal
+            backArrow.addEventListener('click', function() {
+                qrModal.classList.remove('active');
+                document.body.style.overflow = ''; // Restore scrolling
+            });
+
+            // Close modal when clicking outside the content
+            qrModal.addEventListener('click', function(e) {
+                if (e.target === qrModal) {
+                    qrModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && qrModal.classList.contains('active')) {
+                    qrModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
         });
     </script>
 </body>
 </html>
-
-
-
-
