@@ -297,12 +297,12 @@
             box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
         }
         
-        .btn-qr {
+        .btn-contact {
             background: linear-gradient(135deg, #006838, #004d29);
             color: #fff;
         }
         
-        .btn-qr:hover {
+        .btn-contact:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 15px rgba(0, 104, 56, 0.4);
         }
@@ -358,104 +358,25 @@
             flex-wrap: wrap;
         }
         
-        /* QR Code Modal */
-        .qr-modal {
+        /* Success Message */
+        .success-message {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.5s ease;
-        }
-        
-        .qr-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .qr-content {
-            background: #fff;
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            position: relative;
-            transform: scale(0.7) translateY(50px);
+            transform: translateX(400px);
             opacity: 0;
             transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         
-        .qr-modal.active .qr-content {
-            transform: scale(1) translateY(0);
+        .success-message.show {
+            transform: translateX(0);
             opacity: 1;
-        }
-        
-        .back-arrow {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: #006838;
-            color: #fff;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        
-        .back-arrow:hover {
-            background: #004d29;
-            transform: scale(1.1);
-        }
-        
-        .qr-title {
-            color: #006838;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-        
-        .qr-image {
-            width: 250px;
-            height: 250px;
-            background: #f8f9fa;
-            border-radius: 15px;
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid #006838;
-            overflow: hidden;
-        }
-        
-        .qr-image img {
-            max-width: 100%;
-            max-height: 100%;
-            border-radius: 10px;
-        }
-        
-        .qr-placeholder {
-            color: #666;
-            font-size: 16px;
-            padding: 20px;
-        }
-        
-        .qr-instruction {
-            color: #666;
-            font-size: 14px;
-            margin-top: 15px;
         }
         
         /* Animations */
@@ -559,13 +480,11 @@
                 height: 180px;
             }
             
-            .qr-content {
-                padding: 30px 20px;
-            }
-            
-            .qr-image {
-                width: 200px;
-                height: 200px;
+            .success-message {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                text-align: center;
             }
         }
         
@@ -618,11 +537,6 @@
             
             .map-container {
                 height: 160px;
-            }
-            
-            .qr-image {
-                width: 180px;
-                height: 180px;
             }
         }
         
@@ -726,32 +640,18 @@
         <div class="share-section">
             <div class="share-buttons">
                 <a href="#" class="btn btn-whatsapp" id="whatsappShare">
-                    <i class="fab fa-whatsapp"></i> &nbsp; Share
+                    <i class="fab fa-whatsapp"></i> &nbsp; Share on WhatsApp
                 </a>
-                <a href="#" class="btn btn-qr" id="qrShare">
-                    <i class="fas fa-qrcode"></i> &nbsp; QR Code
+                <a href="#" class="btn btn-contact" id="saveContact">
+                    <i class="fas fa-address-book"></i> &nbsp; Save Contact
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- QR Code Modal -->
-    <div class="qr-modal" id="qrModal">
-        <div class="qr-content">
-            <div class="back-arrow" id="backArrow">
-                <i class="fas fa-arrow-left"></i>
-            </div>
-            <h3 class="qr-title">Scan QR Code</h3>
-            <div class="qr-image">
-                <!-- Replace this with your actual QR code image -->
-                <div class="qr-placeholder">
-                   
-                    <img src="./QR-image.png" alt="QR Code">
-                </div>
-                <!-- Uncomment below and add your QR code image -->
-                <!-- <img src="./your-qr-code.png" alt="QR Code"> -->
-            </div>
-        </div>
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i> &nbsp; Contact saved successfully as "TBH K. Karunanithi"!
     </div>
 
     <script>
@@ -762,7 +662,7 @@
                 button.addEventListener('click', function(e) {
                     // Don't prevent default for tel: and mailto: links
                     if (!this.href.startsWith('tel:') && !this.href.startsWith('mailto:') && 
-                        !this.id.includes('whatsapp') && !this.id.includes('qr')) {
+                        !this.id.includes('whatsapp') && !this.id.includes('saveContact')) {
                         e.preventDefault();
                     }
                     
@@ -821,38 +721,45 @@
                 window.open(whatsappURL, '_blank');
             });
 
-            // QR Code Modal Functionality
-            const qrShareBtn = document.getElementById('qrShare');
-            const qrModal = document.getElementById('qrModal');
-            const backArrow = document.getElementById('backArrow');
+            // Save Contact Functionality
+            const saveContactBtn = document.getElementById('saveContact');
+            const successMessage = document.getElementById('successMessage');
 
-            // Show QR Modal
-            qrShareBtn.addEventListener('click', function(e) {
+            saveContactBtn.addEventListener('click', function(e) {
                 e.preventDefault();
-                qrModal.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Prevent scrolling
-            });
+                
+                // Create vCard content
+                const vCardContent = `BEGIN:VCARD
+VERSION:3.0
+FN:TBH K. Karunanithi
+ORG:Think Beyond Horizon Projects (P) Ltd
+TITLE:Managing Director
+TEL;TYPE=WORK,VOICE:+919443232727
+EMAIL;TYPE=WORK:tbhprojects.in@gmail.com
+URL:www.thinkbeyondhorizon.in
+ADR;TYPE=WORK:;;17a, Jagadeeswaran St, T.Nagar;Chennai;;600017;India
+NOTE:Energy At Your Doorstep
+END:VCARD`;
 
-            // Hide QR Modal
-            backArrow.addEventListener('click', function() {
-                qrModal.classList.remove('active');
-                document.body.style.overflow = ''; // Restore scrolling
-            });
+                // Create blob and download link
+                const blob = new Blob([vCardContent], { type: 'text/vcard' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'TBH K. Karunanithi.vcf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
 
-            // Close modal when clicking outside the content
-            qrModal.addEventListener('click', function(e) {
-                if (e.target === qrModal) {
-                    qrModal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-
-            // Close modal with Escape key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && qrModal.classList.contains('active')) {
-                    qrModal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
+                // Show success message
+                successMessage.classList.add('show');
+                
+                // Hide success message after 3 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 3000);
             });
         });
     </script>
